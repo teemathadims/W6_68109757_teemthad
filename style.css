@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+}
+
+/* 1. Hero Banner */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://wallpapercave.com/wp/wp5811879.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #4b5320;
+    /* สีเขียว BAPE */
+    color: white;
+    text-decoration: none;
+    margin-top: 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #353b16;
+}
+
+/* 2. Heading Section */
+.intro {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: 2.5rem;
+    color: #333;
+}
+
+/* 3. Gallery & Hover Effect (แก้ให้หัวไม่ขาด) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.gallery-item {
+    height: 450px;
+    /* เพิ่มความสูงเพื่อให้เห็นสัดส่วนนายแบบดีขึ้น */
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* แก้ไขจุดสำคัญ: ดันรูปขึ้นด้านบนเพื่อไม่ให้หัวนายแบบขาด */
+    object-position: top center;
+
+    transition: transform 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: brightness(70%);
+}
+
+/* 4. Content Cards (แก้ให้สินค้าสวยพอดี) */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px 20px;
+    background: #f4f4f4;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    /* ปรับความสูงให้พอดีกับรูปสินค้า */
+    /* ใช้ contain เพื่อให้เห็นสินค้าครบทั้งชิ้น ไม่โดนตัดขอบ */
+    object-fit: contain;
+    object-position: center;
+    background-color: #fff;
+    padding: 20px;
+    /* เว้นพื้นที่ให้สินค้าดูเด่นเหมือนหน้าเว็บขายของ */
+}
+
+.card-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.btn-card {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #333;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn-card:hover {
+    background: #333;
+}
+
+/* 5. Footer */
+footer {
+    padding: 40px;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+/* 6. Responsive Design */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .intro h2 {
+        font-size: 1.8rem;
+    }
+
+    .gallery-item {
+        height: 300px;
+        /* ปรับขนาดให้พอดีหน้าจอมือถือ */
+    }
+}
